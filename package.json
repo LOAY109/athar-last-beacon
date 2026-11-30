@@ -1,1 +1,1 @@
-{"name":"after-the-tide","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node test.mjs","start":"python -m http.server 8080"}}
+{"name":"after-the-tide","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node test.mjs && node integration-test.mjs","start":"python -m http.server 8080"}}
