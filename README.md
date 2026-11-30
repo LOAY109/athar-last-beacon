@@ -1,29 +1,37 @@
-# أثر: المنارة الأخيرة
+# بعد المدّ — After the Tide
 
-An original Arabic browser adventure. Restore five floating islands by collecting light shards, evading shadow guardians, and activating each beacon.
+A free, single-player **3D survival game** for desktop and touch browsers. Rebuilt from the original Athar prototype following user feedback.
 
-## Play
-https://LOAY109.github.io/athar-last-beacon/
+**Play:** https://loay109.github.io/athar-last-beacon/
 
-- Move: WASD / arrows; mobile: virtual joystick.
-- Dash: Space. Costs 35% energy and briefly protects the player.
-- Light pulse: E. Costs 50% energy and stuns nearby guardians.
-- Pause: Escape / top pause button.
-- Five chapters, 3–7 shards and 1–5 guardians per chapter, three hearts, regenerating energy, local progress and best score.
-- Music and effects start after a user interaction. Sound can be muted.
+You wake beside a wrecked boat after a flood. Explore three islands, gather wood/stone/fiber/berries/scrap, craft an axe, spear and raft, establish a camp, recover three guarded cores and repair the coastal transmitter. Defend the signal to finish the story; continue in survival mode afterwards.
 
-## Run locally
-Open index.html directly, or run `python -m http.server 8080` and open http://localhost:8080.
-No dependencies, compilation, API keys, paid services, analytics, ads, or remote assets.
+## Included
+- Real WebGL 3D heightfield terrain, third-person orbit camera, animated character with backpack and equipped tools.
+- Coastal green island, autumn amber island, volcanic ash island, open water and automatic raft boarding.
+- Hunger, thirst, health, stamina, running, jumping, swimming and drowning.
+- Resource gathering, regenerating resource nodes, inventory, eight recipes, axes and spears.
+- Placeable campfires, shelters and water collectors. Fire repels wildlife and heals a fed player. Sleep through the night in a shelter.
+- Animated wildlife and stone guardians, melee combat, loot, day/night cycle, enemy aggression at night.
+- Three guarded cores, radio repair, final defense and an ending with optional endless survival.
+- Arabic UI, objectives, minimap, touch joystick, drag camera, sound toggle, quality toggle.
+- Original synthesized ocean ambience and action sounds; local autosave every 20 seconds and manual save.
 
-## Files
-`index.html`: Arabic accessible DOM menus and HUD. `style.css`: responsive layout and touch controls. `game.js`: Canvas 2D isometric geometry, simulation, collision, progression, synthesized Web Audio, save data. `icon.svg`: original icon.
+## Controls
+WASD/arrows: move. Drag: camera. E/hold: gather or interact. F/click: attack. Space: jump. Shift: sprint. I/B: inventory and crafting. Q: eat. R: drink. Escape: pause.
+On touch: joystick to move, drag empty screen to turn camera, buttons to gather, attack, jump, run; bottom buttons for inventory and supplies. Landscape is recommended.
 
-## Art & audio
-All geometry, characters, trees, ruins, particles, icon, music and effects are original procedural work included in source. The world uses stylized isometric low-poly shapes rendered in Canvas, not external 3D model files. No voice narration. No third-party assets or dependencies.
+## Run
+Run `python -m http.server 8080` and open http://localhost:8080. ES modules require HTTP; opening index.html via file:// is unsupported. No npm install or build is required.
 
-## Persistence and privacy
-Progress, best score and mute preference are stored only in this browser's localStorage. Clearing browser data removes them. No account or server is needed. Chapters can be retried without losing the last unlocked chapter.
+Run checks with `node test.mjs`. Node 18+ is sufficient.
 
-## Hosting
-GitHub Pages serves this static public repository without a paid server. Hosting remains subject to GitHub's normal free usage limits. Licensed under MIT; see LICENSE.
+## Art and engine
+Original stylized low-poly 3D models are generated from reusable indexed geometry in models.js: animated survivor, equipped axe/spear, raft/sail, trees/palms, bushes, rocks, salvage, boars, guardians, ruins, transmitter, wreck, shelter, water collector, campfire. These are actual 3D meshes with perspective, lighting and shadows, not sprites or 2D isometric drawings. Static geometry is batched in optimize.js. There are no external art assets, paid APIs or accounts.
+Three.js r160 is vendored in three.module.js under MIT; its required copyright notice is included in THREE-LICENSE.txt. Project source uses the repository MIT license. Internet is needed to load the hosted page initially; all runtime files then come from this repository. No remote CDN dependency, server backend, analytics or paid subscription.
+
+## Saves
+Saves stay in this browser under after-tide-v2. An old Athar save is separate. New game begins a new save after the story confirmation. Death can restore the most recent live autosave. Clear browser data to erase saves. Audio preference is stored separately. The game is single-player and has no cloud sync.
+
+## Scope
+Three finite handcrafted biome regions populated deterministically; not an infinite world or multiplayer title. Art is intentionally stylized. See QA.md for verified behavior and remaining test limits.
