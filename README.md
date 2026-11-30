@@ -35,3 +35,8 @@ Saves stay in this browser under after-tide-v2. An old Athar save is separate. N
 
 ## Scope
 Three finite handcrafted biome regions populated deterministically; not an infinite world or multiplayer title. Art is intentionally stylized. See QA.md for verified behavior and remaining test limits.
+
+## Graphics compatibility
+WebGL is the primary renderer. If unavailable, compat.js projects and flat-shades the same 3D scene using Canvas; this fallback has lower performance, shorter view distance and no GPU shadows. Prefer a browser/device with working WebGL. A quality button reduces resolution and disables shadows on the GPU path.
+
+The published compatibility path has been visually checked. Gathering, inventory, crafting and saving were exercised through the live browser. The complete campaign was checked in simulation with a stub renderer; it has not had a full manual playthrough or physical mobile-device test.
